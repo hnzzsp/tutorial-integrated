@@ -1,3 +1,5 @@
 # 教程整合舱 · B站 AI 教程精编
 
-140 套 B站真实教程，1417 个可直达分P章节。在线地址：https://hnzzsp.github.io/tutorial-integrated/
+140 套 B站真实教程，1417 个可直达分P章节。数据抓取自 B站公开搜索与视频详情接口，版权归各位 UP 主所有。
+
+在线访问：C:\Users\hnzzs
