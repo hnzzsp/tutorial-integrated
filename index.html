@@ -87,10 +87,10 @@ nav.menu a:hover,nav.menu a.active{background:var(--ink);color:var(--paper)}
 .hero h1 .l:nth-child(2) span{animation-delay:.14s}
 @keyframes su{from{opacity:0;transform:translateY(105%)}to{opacity:1;transform:none}}
 .hero h1 .hl{color:var(--sig)}
-.hero-brand{display:flex;width:max-content;max-width:100%;align-items:center;justify-content:flex-start;gap:14px;flex-wrap:wrap;margin:4px 0 22px}
-.hero-brand .qq{font-family:var(--mono);font-size:clamp(1rem,2.4vw,1.6rem);font-weight:700;color:var(--ink);background:var(--surface);border:2px solid var(--ink);border-radius:12px;padding:10px 22px;box-shadow:5px 5px 0 var(--sig);transition:transform .25s var(--ease),box-shadow .25s;cursor:pointer}
-.hero-brand .qq:hover{transform:translate(-2px,-2px);box-shadow:8px 8px 0 var(--sig)}
-.hero-brand .qq small{display:block;font-size:10px;letter-spacing:.16em;color:var(--muted);font-weight:500;line-height:1.2}
+.hero-brand{display:flex;width:max-content;max-width:100%;align-items:flex-start;justify-content:flex-start;gap:14px;flex-wrap:wrap;margin:4px 0 22px}
+.hero-brand .qq{display:inline-flex;flex-direction:column;align-items:flex-start;gap:8px;font-family:var(--sans);font-size:clamp(2.2rem,5.8vw,4.4rem);font-weight:900;line-height:1.08;letter-spacing:-.04em;color:var(--sig);background:none;border:0;padding:0;cursor:pointer;transition:transform .25s var(--ease),opacity .25s}
+.hero-brand .qq:hover{transform:translateX(5px);opacity:.85}
+.hero-brand .qq small{font-family:var(--mono);font-size:11px;letter-spacing:.16em;color:var(--muted);font-weight:500;line-height:1.2}
 .hero-lead{font-size:14.5px;color:var(--ink-2);max-width:780px;margin-bottom:28px;opacity:0;animation:up .8s var(--ease) .4s forwards}
 .hero-lead b{color:var(--ink)}
 .search-shell{position:relative;max-width:920px;opacity:0;animation:up .8s var(--ease) .52s forwards}
@@ -270,7 +270,7 @@ footer{border-top:1px solid var(--line);padding:36px 0;margin-top:24px}
     <h1>
       <span class="l"><span class="hl">梦羽逐风制作</span></span>
     </h1>
-    <div class="hero-brand"><button class="qq" id="qq-copy" title="点击复制QQ号"><small>CONTACT · 点击复制</small>QQ 3251925472</button></div>
+    <div class="hero-brand"><button class="qq" id="qq-copy" title="点击复制QQ号">3251925472<small>CONTACT · 点击复制 QQ</small></button></div>
     <p class="hero-lead">
       从 B站视频详情接口把 <b>分P章节目录、视频简介、工具链、点赞收藏数据</b> 全抓出来，筛掉碎片短片，只留 <b>140 套真正能学完的教程</b>。每一集的标题和入口都摊开，点哪一节直接跳到那一集，不用再在进度条里盲拖。
     </p>
