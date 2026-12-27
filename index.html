@@ -3,12 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>教程整合舱 · B站视频内教程精编</title>
+<title>梦羽逐风制作 · QQ3251925472</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>
 /* ============================================================
-   教程整合舱 — Editorial tech / electric orange / chapter-first
+   梦羽逐风制作 — Editorial tech / electric orange / chapter-first
    ============================================================ */
 :root{
   --paper:#f4f2ed;--surface:#fff;--surface-2:#ece9e1;
@@ -87,6 +87,10 @@ nav.menu a:hover,nav.menu a.active{background:var(--ink);color:var(--paper)}
 .hero h1 .l:nth-child(2) span{animation-delay:.14s}
 @keyframes su{from{opacity:0;transform:translateY(105%)}to{opacity:1;transform:none}}
 .hero h1 .hl{color:var(--sig)}
+.hero-brand{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;margin:6px 0 18px}
+.hero-brand .qq{font-family:var(--mono);font-size:clamp(1rem,2.4vw,1.6rem);font-weight:700;color:var(--ink);background:var(--surface);border:2px solid var(--ink);border-radius:12px;padding:10px 22px;box-shadow:5px 5px 0 var(--sig);transition:transform .25s var(--ease),box-shadow .25s;cursor:pointer}
+.hero-brand .qq:hover{transform:translate(-2px,-2px);box-shadow:8px 8px 0 var(--sig)}
+.hero-brand .qq small{display:block;font-size:10px;letter-spacing:.16em;color:var(--muted);font-weight:500;line-height:1.2}
 .hero-lead{font-size:14.5px;color:var(--ink-2);max-width:780px;margin-bottom:28px;opacity:0;animation:up .8s var(--ease) .4s forwards}
 .hero-lead b{color:var(--ink)}
 .search-shell{position:relative;max-width:920px;opacity:0;animation:up .8s var(--ease) .52s forwards}
@@ -240,14 +244,14 @@ footer{border-top:1px solid var(--line);padding:36px 0;margin-top:24px}
 
 <div class="utility">
   <div class="wrap">
-    <span class="live"><i class="dot"></i> VIDEO-INTEGRATED · 抓进视频里的分P目录 / 简介 / 工具链 · 已精编整合</span>
+    <span class="live"><i class="dot"></i> 梦羽逐风制作 · QQ3251925472 · B站视频内教程精编整合</span>
     <span class="right"><span>数据抓取：2026-12-27</span><button id="theme-btn">◐ 切换深色</button></span>
   </div>
 </div>
 
 <header class="nav" id="nav">
   <div class="wrap nav-in">
-    <a href="#top" class="brand"><span class="mark">◈</span><span>教程整合舱<small>VIDEO CHAPTER INTEGRATOR</small></span></a>
+    <a href="#top" class="brand"><span class="mark">◈</span><span>梦羽逐风制作<small>QQ3251925472</small></span></a>
     <nav class="menu">
       <a href="#overview" data-s="overview">整合总览</a>
       <a href="#featured" data-s="featured">精选整套</a>
@@ -262,11 +266,11 @@ footer{border-top:1px solid var(--line);padding:36px 0;margin-top:24px}
 
 <section class="hero" id="top">
   <div class="wrap">
-    <span class="eyebrow">不是列表 · 是把视频里面的教程拆出来整合</span>
+    <span class="eyebrow">梦羽逐风制作 · 官方首页</span>
     <h1>
-      <span class="l"><span>把整套教程</span></span>
-      <span class="l"><span class="hl">拆成能点的目录</span></span>
+      <span class="l"><span class="hl">梦羽逐风制作</span></span>
     </h1>
+    <div class="hero-brand"><button class="qq" id="qq-copy" title="点击复制QQ号"><small>CONTACT · 点击复制</small>QQ 3251925472</button></div>
     <p class="hero-lead">
       从 B站视频详情接口把 <b>分P章节目录、视频简介、工具链、点赞收藏数据</b> 全抓出来，筛掉碎片短片，只留 <b>140 套真正能学完的教程</b>。每一集的标题和入口都摊开，点哪一节直接跳到那一集，不用再在进度条里盲拖。
     </p>
@@ -345,7 +349,7 @@ footer{border-top:1px solid var(--line);padding:36px 0;margin-top:24px}
 
 <footer>
   <div class="wrap foot-in">
-    <div><b>教程整合舱</b> · 分P目录、简介与数据来自 B站公开视频详情接口，版权归各位 UP 主；本站只做结构化索引与直达，不搬运视频内容。</div>
+    <div><b>梦羽逐风制作</b> · QQ3251925472 · 分P目录、简介与数据来自 B站公开视频详情接口，版权归各位 UP 主；本站只做结构化索引与直达，不搬运视频内容。</div>
     <div><a href="#top">回到顶部 ↑</a></div>
   </div>
 </footer>
@@ -527,6 +531,11 @@ document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;if(!seen){rx
 (function loop(){rx+=(mx-rx)*.18;ry+=(my-ry)*.18;ring.style.transform=`translate(${rx}px,${ry}px) translate(-50%,-50%)`;requestAnimationFrame(loop);})();
 document.addEventListener('mouseover',e=>{ring.classList.toggle('hot',!!e.target.closest('a,button,.hot,.f-chip,.i-card'));});
 
+document.getElementById('qq-copy').addEventListener('click',()=>{
+  const t='3251925472';
+  if(navigator.clipboard?.writeText) navigator.clipboard.writeText(t).then(()=>toast('QQ 3251925472 已复制 📋')).catch(()=>toast('QQ：3251925472'));
+  else toast('QQ：3251925472');
+});
 document.getElementById('m-parts').textContent=TOTAL_PARTS;
 document.getElementById('m-ch').textContent=MULTI;
 renderKPI();renderFeatured();initFilters();renderList();
