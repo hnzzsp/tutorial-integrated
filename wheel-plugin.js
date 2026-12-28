@@ -87,7 +87,7 @@
     '.dfw-sector .dfw-lbl{position:absolute;font-size:11px;font-weight:800;color:#fff;letter-spacing:.03em;pointer-events:none;white-space:nowrap;text-shadow:0 1px 4px rgba(0,0,0,.35);transition:transform .2s}',
     '.dfw-sector .dfw-ico{position:absolute;font-size:18px;font-weight:900;color:#fff;pointer-events:none;text-shadow:0 1px 4px rgba(0,0,0,.35)}',
     '.dfw-sector:hover .dfw-lbl,.dfw-sector.active .dfw-lbl{transform:scale(1.12)}',
-    '#dfw-center{position:absolute;right:178px;bottom:178px;width:36px;height:36px;border-radius:50%;background:var(--surface,#161822);color:var(--ink,#fff);border:1px solid var(--line-2,#444);display:grid;place-items:center;font-size:10px;font-weight:800;pointer-events:none;opacity:0;transition:opacity .25s;box-shadow:0 4px 14px rgba(0,0,0,.25)}',
+    '#dfw-center{position:absolute;right:174px;bottom:174px;width:44px;height:44px;border-radius:50%;background:var(--surface,#161822);color:var(--ink,#fff);border:2px solid rgba(255,255,255,.45);display:grid;place-items:center;font-size:10.5px;font-weight:800;pointer-events:none;opacity:0;transition:opacity .25s;box-shadow:0 6px 18px rgba(0,0,0,.35)}',
     '#dfw-root.open #dfw-center{opacity:1}',
     '#dfw-pick{position:fixed;right:22px;bottom:150px;width:min(340px,calc(100vw - 44px));background:var(--surface,#fff);color:var(--ink,#121318);border:1px solid var(--line-2,#ccc);border-radius:14px;padding:18px;box-shadow:0 24px 60px -20px rgba(0,0,0,.45);z-index:9501;opacity:0;pointer-events:none;transform:translateY(12px) scale(.96);transition:all .3s cubic-bezier(.34,1.5,.64,1)}',
     '#dfw-pick.show{opacity:1;pointer-events:auto;transform:none}',
@@ -141,7 +141,7 @@
     var step = 360 / n;
     var R = 146, r = 38;
     opts.items.forEach(function (it, i) {
-      var a0 = i * step + 2, a1 = (i + 1) * step - 2;
+      var a0 = i * step + 0.6, a1 = (i + 1) * step - 0.6;
       var mid = (a0 + a1) / 2;
       var sec = document.createElement('div');
       sec.className = 'dfw-sector';
@@ -152,7 +152,7 @@
       var path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
       path.setAttribute('d', wedgePath(R, r, a0, a1));
       path.setAttribute('fill', it.color || '#ff4d1c');
-      path.setAttribute('opacity', '.88');
+      path.setAttribute('opacity', '.95');
       svg.appendChild(path);
       sec.appendChild(svg);
 
