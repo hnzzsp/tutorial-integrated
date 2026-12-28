@@ -58,13 +58,20 @@
   function showPick(pick) {
     var box = document.getElementById('dfw-pick');
     if (!box) return;
-    box.innerHTML = '<div class="dfw-pick-k">⚄ 今日随机一课</div>' +
+    box.innerHTML = '<button class="dfw-pick-x" aria-label="关闭">✕</button>' +
+      '<div class="dfw-pick-k">⚄ 今日随机一课</div>' +
       '<div class="dfw-pick-t">' + esc(pick.title) + '</div>' +
       '<div class="dfw-pick-m">' + esc(pick.tag || '') + '</div>' +
       '<a href="' + esc(pick.url) + '" target="_blank" rel="noopener" class="dfw-pick-go">打开学习 ↗</a>' +
       '<button class="dfw-pick-again">再摇一次</button>';
     box.classList.add('show');
+    box.querySelector('.dfw-pick-x').addEventListener('click', hidePick);
+    box.querySelector('.dfw-pick-go').addEventListener('click', hidePick);
     box.querySelector('.dfw-pick-again').addEventListener('click', randomPick);
+  }
+  function hidePick() {
+    var box = document.getElementById('dfw-pick');
+    if (box) box.classList.remove('show');
   }
   function esc(s) {
     return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
@@ -88,10 +95,12 @@
     '.dfw-sector .dfw-lbl{position:absolute;font-size:11px;font-weight:800;color:#fff;letter-spacing:.03em;pointer-events:none;white-space:nowrap;text-shadow:0 1px 4px rgba(0,0,0,.35);transition:transform .2s}',
     '.dfw-sector .dfw-ico{position:absolute;font-size:18px;font-weight:900;color:#fff;pointer-events:none;text-shadow:0 1px 4px rgba(0,0,0,.35)}',
     '.dfw-sector:hover .dfw-lbl,.dfw-sector.active .dfw-lbl{transform:scale(1.12)}',
-    '#dfw-center{position:absolute;right:174px;bottom:174px;width:44px;height:44px;border-radius:50%;background:var(--surface,#161822);color:var(--ink,#fff);border:2px solid rgba(255,255,255,.45);display:grid;place-items:center;font-size:10.5px;font-weight:800;pointer-events:none;opacity:0;transition:opacity .25s;box-shadow:0 6px 18px rgba(0,0,0,.35)}',
+    '#dfw-center{position:absolute;right:174px;bottom:174px;width:44px;height:44px;border-radius:50%;background:var(--surface,#161822);color:var(--ink,#fff);border:2px solid rgba(255,255,255,.45);display:grid;place-items:center;font-size:10.5px;font-weight:800;pointer-events:none;cursor:pointer;opacity:0;transition:opacity .25s;box-shadow:0 6px 18px rgba(0,0,0,.35)}',
     '#dfw-root.open #dfw-center{opacity:1}',
     '#dfw-pick{position:fixed;right:22px;bottom:150px;width:min(340px,calc(100vw - 44px));background:var(--surface,#fff);color:var(--ink,#121318);border:1px solid var(--line-2,#ccc);border-radius:14px;padding:18px;box-shadow:0 24px 60px -20px rgba(0,0,0,.45);z-index:9501;opacity:0;pointer-events:none;transform:translateY(12px) scale(.96);transition:all .3s cubic-bezier(.34,1.5,.64,1)}',
     '#dfw-pick.show{opacity:1;pointer-events:auto;transform:none}',
+    '.dfw-pick-x{position:absolute;top:10px;right:10px;width:26px;height:26px;border-radius:50%;border:0;background:rgba(0,0,0,.06);color:var(--muted,#888);font-size:13px;font-weight:700;cursor:pointer;display:grid;place-items:center;transition:all .2s}',
+    '.dfw-pick-x:hover{background:var(--sig,#ff4d1c);color:#fff}',
     '.dfw-pick-k{font-family:var(--mono,monospace);font-size:10px;letter-spacing:.14em;color:var(--sig,#ff4d1c);font-weight:700;margin-bottom:8px}',
     '.dfw-pick-t{font-size:14px;font-weight:800;line-height:1.45;margin-bottom:6px}',
     '.dfw-pick-m{font-size:11px;color:var(--muted,#888);margin-bottom:14px}',
@@ -131,6 +140,9 @@
     center.textContent = '关闭';
     root.appendChild(wheel);
     root.appendChild(btn);
+    center.setAttribute('role', 'button');
+    center.setAttribute('tabindex', '0');
+    center.addEventListener('click', function (e) { e.stopPropagation(); close(); });
     root.appendChild(center);
     document.body.appendChild(root);
 
@@ -181,24 +193,27 @@
 
     btn.addEventListener('click', function (e) { e.stopPropagation(); toggle(); });
     document.addEventListener('click', function (e) {
-      if (open && !root.contains(e.target) && !document.getElementById('dfw-pick').contains(e.target)) close();
+      var pickEl = document.getElementById('dfw-pick');
+      if (open && !root.contains(e.target) && !pickEl.contains(e.target)) close();
+      if (pickEl.classList.contains('show') && !pickEl.contains(e.target) && !root.contains(e.target)) hidePick();
     });
     document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape' && open) close();
+      if (e.key === 'Escape') { if (open) close(); hidePick(); }
       if ((e.key === 'w' || e.key === 'W') && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) toggle();
     });
   }
 
   function toggle() { open ? close() : show(); }
-  function show() { open = true; root.classList.add('open'); }
-  function close() { open = false; root.classList.remove('open'); }
+  function show() { hidePick(); open = true; root.classList.add('open'); root.querySelector('#dfw-center').style.pointerEvents = 'auto'; }
+  function close() { open = false; root.classList.remove('open'); hidePick(); root.querySelector('#dfw-center').style.pointerEvents = ''; }
 
   global.DFWheel = {
     init: function (cfg) { opts = Object.assign({}, opts, cfg || {}); build(); return this; },
     open: show,
     close: close,
     toggle: toggle,
-    random: randomPick
+    random: randomPick,
+    hidePick: hidePick
   };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { build(); });
   else build();
