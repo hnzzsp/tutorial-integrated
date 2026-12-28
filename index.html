@@ -619,7 +619,16 @@ function gFiltered(){
 }
 function gCard(x){
   const cls=x.src==='GitHub'?'gh':(x.src==='Dev.to'?'dev':'');
-  const cover=x.cover?`<img src="${esc(x.cover)}" alt="${esc(x.title)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.opacity=0">`:`<div style="width:100%;height:100%;display:grid;place-items:center;font-family:var(--mono);font-size:42px;font-weight:700;color:var(--sig);opacity:.25">⌘</div>`;
+  let src=x.cover;
+  if(x.src==='GitHub'){
+    const pal=[['#1e1b4b','#7c3aed'],['#0f172a','#0284c7'],['#14532d','#16a34a'],['#431407','#ea580c'],['#3b0764','#db2777'],['#0c4a6e','#06b6d4']];
+    let h=0; for(const c of x.title) h=(h*31+c.charCodeAt(0))>>>0;
+    const p=pal[h%pal.length];
+    const sym=/agent|agentic/i.test(x.tags.join(' '))?'AI':(/llm|language/i.test(x.tags.join(' '))?'{ }':(/python/i.test(x.tags.join(' '))?'Py':'⌘'));
+    const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360" viewBox="0 0 640 360"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${p[0]}"/><stop offset="1" stop-color="${p[1]}"/></linearGradient></defs><rect width="640" height="360" fill="url(#g)"/><g opacity=".12" fill="none" stroke="#fff" stroke-width="1"><path d="M0 60h640M0 120h640M0 180h640M0 240h640M0 300h640M80 0v360M160 0v360M240 0v360M320 0v360M400 0v360M480 0v360M560 0v360"/></g><circle cx="550" cy="50" r="135" fill="#fff" opacity=".07"/><circle cx="80" cy="330" r="115" fill="#fff" opacity=".06"/><text x="38" y="58" font-family="monospace" font-size="20" fill="#fff" opacity=".85">${esc(String(x.author||'OPEN SOURCE').slice(0,24))}</text><text x="320" y="240" text-anchor="middle" font-family="monospace" font-weight="700" font-size="128" fill="#fff" opacity=".24">${sym}</text><text x="38" y="326" font-family="monospace" font-size="22" fill="#fff" opacity=".9">${esc(x.metric)}  ·  OPEN SOURCE</text></svg>`;
+    src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);
+  }
+  const cover=src?`<img src="${esc(src)}" alt="${esc(x.title)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.opacity=0">`:`<div style="width:100%;height:100%;display:grid;place-items:center;font-family:var(--mono);font-size:42px;font-weight:700;color:var(--sig);opacity:.25">⌘</div>`;
   return `<a class="g-card" href="${esc(x.url)}" target="_blank" rel="noopener">
     <div class="g-cover">${cover}<span class="g-src ${cls}">${esc(x.src)}</span>${x.extra&&x.extra!=='ARTICLE'&&x.extra!=='OPEN SOURCE'?`<span class="g-dur">${esc(x.extra)}</span>`:''}</div>
     <div class="g-body">
