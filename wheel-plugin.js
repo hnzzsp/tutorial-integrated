@@ -77,7 +77,7 @@
     '#dfw-btn{width:56px;height:56px;border-radius:50%;background:var(--sig,#ff4d1c);color:#fff;border:0;cursor:pointer;display:grid;place-items:center;font-size:22px;font-weight:900;box-shadow:0 8px 26px -6px rgba(255,77,28,.7),0 0 0 4px rgba(255,255,255,.14);transition:transform .3s cubic-bezier(.34,1.5,.64,1),box-shadow .3s;user-select:none}',
     '#dfw-btn:hover{transform:scale(1.08) rotate(45deg)}',
     '#dfw-root.open #dfw-btn{transform:rotate(45deg) scale(.92)}',
-    '#dfw-wheel{position:absolute;right:0;bottom:0;width:0;height:0;pointer-events:none}',
+    '#dfw-wheel{position:absolute;right:28px;bottom:28px;width:0;height:0;pointer-events:none}',
     '#dfw-root.open #dfw-wheel{pointer-events:auto}',
     '.dfw-sector{position:absolute;left:0;top:0;width:300px;height:300px;right:auto;bottom:auto;transform-origin:0 0;cursor:pointer;opacity:0;transition:opacity .28s,filter .2s}',
     '#dfw-root.open .dfw-sector{opacity:1}',
@@ -145,8 +145,8 @@
       var mid = (a0 + a1) / 2;
       var sec = document.createElement('div');
       sec.className = 'dfw-sector';
-      // 扇区以左上角为原点，中心在 150,150；用 translate 把中心对齐按钮中心
-      sec.style.transform = 'translate(-150px,-150px) rotate(' + (i * 6 - 18) + 'deg)';
+      // svg viewBox 以圆心 0,0 绘制，容器中心在 (150,150)，平移 -150 让圆心对齐按钮中心
+      sec.style.transform = 'translate(-150px,-150px)';
       var svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
       svg.setAttribute('viewBox', '-150 -150 300 300');
       var path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
