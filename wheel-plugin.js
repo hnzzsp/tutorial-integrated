@@ -65,12 +65,15 @@
       '<a href="' + esc(pick.url) + '" target="_blank" rel="noopener" class="dfw-pick-go">打开学习 ↗</a>' +
       '<button class="dfw-pick-again">再摇一次</button>';
     box.classList.add('show');
+    if (pickTimer) clearTimeout(pickTimer);
+    pickTimer = setTimeout(hidePick, 15000);
     box.querySelector('.dfw-pick-x').addEventListener('click', hidePick);
     box.querySelector('.dfw-pick-go').addEventListener('click', hidePick);
     box.querySelector('.dfw-pick-again').addEventListener('click', randomPick);
   }
   function hidePick() {
     var box = document.getElementById('dfw-pick');
+    if (pickTimer) { clearTimeout(pickTimer); pickTimer = null; }
     if (box) box.classList.remove('show');
   }
   function esc(s) {
@@ -111,6 +114,7 @@
 
   var opts = { items: DEFAULT_ITEMS };
   var root, btn, wheel, open = false;
+  var pickTimer = null;
 
   function polar(r, deg) {
     var rad = (deg - 90) * Math.PI / 180;
